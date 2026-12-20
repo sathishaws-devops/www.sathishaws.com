@@ -1,0 +1,14 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { @apply bg-cream text-bark font-body antialiased; }
+h1,h2,h3 { @apply font-display text-olive; }
+:focus-visible { outline: 3px solid #D6A63C; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes drip { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.drip { animation: drip 3s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes slosh { 0%,100% { transform: skewY(-3deg) } 50% { transform: skewY(3deg) } }
+@keyframes shine { 0% { transform: translateX(-120%) } 60%,100% { transform: translateX(260%) } }
+.floaty { animation: floaty 4s ease-in-out infinite; }
+.slosh { transform-box: fill-box; transform-origin: center; animation: slosh 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty,.slosh,.drip { animation: none; } }
